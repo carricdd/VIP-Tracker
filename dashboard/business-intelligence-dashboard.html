@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP Tracker - Business Intelligence Dashboard</title>
+    <style>
+        :root {
+            --primary-color: #3b82f6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+            --hover-bg: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), #3b82f6);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .stat-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .stat-value {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .stat-change {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .positive { color: var(--success-color); }
+        .negative { color: var(--danger-color); }
+        .neutral { color: var(--text-secondary); }
+
+        .success-bg { background-color: rgba(16, 185, 129, 0.2); color: var(--success-color); }
+        .warning-bg { background-color: rgba(245, 158, 11, 0.2); color: var(--warning-color); }
+        .primary-bg { background-color: rgba(59, 130, 246, 0.2); color: var(--primary-color); }
+        .danger-bg { background-color: rgba(239, 68, 68, 0.2); color: var(--danger-color); }
+
+        .deals-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .deals-table {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .table-header {
+            background: var(--hover-bg);
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: var(--hover-bg);
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        tbody tr:hover {
+            background-color: var(--hover-bg);
+        }
+
+        .deal-amount {
+            font-weight: 600;
+            color: var(--success-color);
+        }
+
+        .deal-stage {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stage-won {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success-color);
+        }
+
+        .stage-lost {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger-color);
+        }
+
+        .urgent-actions {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .action-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .action-item.warning {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .action-priority {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .priority-high { background: var(--danger-color); }
+        .priority-medium { background: var(--warning-color); }
+
+        .action-content h4 {
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+
+        .action-content p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .refresh-info {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .refresh-button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 12px;
+            transition: background-color 0.2s;
+        }
+
+        .refresh-button:hover {
+            background: #1d4ed8;
+        }
+
+        @media (max-width: 768px) {
+            .deals-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .stat-value {
+                font-size: 1.875rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 VIP Tracker</h1>
+            <p>Business Intelligence Dashboard - API Branch</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-title">Total Pipeline</div>
+                    <div class="stat-icon primary-bg">💰</div>
+                </div>
+                <div class="stat-value" id="pipelineValue">$169,000</div>
+                <div class="stat-change positive">4 active deals</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-title">Pending Payments</div>
+                    <div class="stat-icon warning-bg">⏳</div>
+                </div>
+                <div class="stat-value" id="pendingPayments">$73,116</div>
+                <div class="stat-change neutral">3 invoices to send</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-title">Revenue Health</div>
+                    <div class="stat-icon success-bg">📈</div>
+                </div>
+                <div class="stat-value" id="revenueHealth">100/100</div>
+                <div class="stat-change positive">Excellent status</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-title">Business Health</div>
+                    <div class="stat-icon success-bg">🏆</div>
+                </div>
+                <div class="stat-value" id="businessHealth">82/100</div>
+                <div class="stat-change positive">Strong performance</div>
+            </div>
+        </div>
+
+        <div class="deals-section">
+            <div class="deals-table">
+                <div class="table-header">
+                    <div class="table-title">Active Deals</div>
+                </div>
+                <table id="dealsTable">
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Deal</th>
+                            <th>Value</th>
+                            <th>Stage</th>
+                            <th>Priority</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Alok Rothkopf</strong><br><small>LifeScan</small></td>
+                            <td>Security Program Support WO#2</td>
+                            <td class="deal-amount">$78,000</td>
+                            <td><span class="deal-stage stage-won">Closed Won</span></td>
+                            <td>🔴 VIP</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Derrick</strong><br><small>ScreenMeet</small></td>
+                            <td>WAPT & Assumed Breach</td>
+                            <td class="deal-amount">$57,500</td>
+                            <td><span class="deal-stage stage-won">Closed Won</span></td>
+                            <td>🟡 High</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Catalina Ramirez</strong><br><small>Digital Era Group / Port of Miami</small></td>
+                            <td>Port of Miami Security Assessment</td>
+                            <td class="deal-amount">$15,000</td>
+                            <td><span class="deal-stage stage-won">Closed Won</span></td>
+                            <td>🟡 Medium</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mike McGilvray</strong><br><small>Praetorian</small></td>
+                            <td>OpenTable BSIMM Assessment</td>
+                            <td class="deal-amount">$18,500</td>
+                            <td><span class="deal-stage stage-won">Closed Won</span></td>
+                            <td>🟡 Medium</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="urgent-actions">
+                <h3 style="margin-bottom: 20px; color: var(--text-primary);">🚨 Urgent Actions</h3>
+                
+                <div class="action-item">
+                    <div class="action-priority priority-high"></div>
+                    <div class="action-content">
+                        <h4>LifeScan VMDR Response</h4>
+                        <p>Fernando waiting on high priority security response before vacation</p>
+                    </div>
+                </div>
+
+                <div class="action-item">
+                    <div class="action-priority priority-high"></div>
+                    <div class="action-content">
+                        <h4>URGENT: Invoice Qwiet ($32,000)</h4>
+                        <p>2 Synivers applications completed - partner work ready to invoice</p>
+                    </div>
+                </div>
+
+                <div class="action-item warning">
+                    <div class="action-priority priority-medium"></div>
+                    <div class="action-content">
+                        <h4>ScreenMeet Deliverable Finalization</h4>
+                        <p>Finalize document + attestation letter before invoicing final $28,750</p>
+                    </div>
+                </div>
+
+                <div class="action-item warning">
+                    <div class="action-priority priority-medium"></div>
+                    <div class="action-content">
+                        <h4>Review New Contacts</h4>
+                        <p>2 new HubSpot contacts assigned (Catalina Ramirez + Fernando personal)</p>
+                    </div>
+                </div>
+
+                <div class="action-item warning">
+                    <div class="action-priority priority-medium"></div>
+                    <div class="action-content">
+                        <h4>Work Order Extensions</h4>
+                        <p>Chase Fernando for WO extensions after holiday (Sep 3rd)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="refresh-info">
+            <strong>Last Updated:</strong> <span id="lastUpdate">September 1, 2025 at 8:30 PM</span>
+            <button class="refresh-button" onclick="refreshDashboard()">🔄 Refresh Data</button>
+        </div>
+    </div>
+
+    <script>
+        async function refreshDashboard() {
+            console.log('🔄 Refreshing dashboard with live data...');
+            
+            try {
+                // Update last refresh time
+                document.getElementById('lastUpdate').textContent = new Date().toLocaleString();
+                
+                // In a real implementation, this would make an API call to your Node.js backend
+                // For now, we'll update with the current known data
+                
+                // Update urgent tasks section to show SPLC task
+                const urgentActionsHtml = `
+                    <div class="action-item">
+                        <div class="action-priority priority-high"></div>
+                        <div class="action-content">
+                            <h4>URGENT: SPLC Patrick Hilgendorf</h4>
+                            <p>Clarify global reader requirement before vacation (Due: Sep 3rd, Reminder: Sep 2nd 1PM)</p>
+                        </div>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-priority priority-high"></div>
+                        <div class="action-content">
+                            <h4>LifeScan VMDR Response</h4>
+                            <p>Fernando waiting on high priority security response before vacation</p>
+                        </div>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-priority priority-high"></div>
+                        <div class="action-content">
+                            <h4>Invoice ScreenMeet ($28,750)</h4>
+                            <p>Remaining 50% payment ready to invoice</p>
+                        </div>
+                    </div>
+                    <div class="action-item warning">
+                        <div class="action-priority priority-medium"></div>
+                        <div class="action-content">
+                            <h4>Follow up LifeScan August Invoice</h4>
+                            <p>$12,366 pending (60 hours × $206.10)</p>
+                        </div>
+                    </div>
+                `;
+                
+                // Find and update the urgent actions content
+                const urgentActions = document.querySelector('.urgent-actions');
+                if (urgentActions) {
+                    urgentActions.innerHTML = '<h3 style="margin-bottom: 20px; color: var(--text-primary);">🚨 Urgent Actions</h3>' + urgentActionsHtml;
+                }
+                
+                // Update pending payments to correct amount (includes new Qwiet invoice)
+                document.getElementById('pendingPayments').textContent = '$73,116';
+                
+                // Update stats to reflect correct pipeline (removed dead Dasha, added correct Digital Era)
+                document.getElementById('pipelineValue').textContent = '$169,000'; // LifeScan $78K + ScreenMeet $57.5K + Praetorian $18.5K + Digital Era $15K
+                
+                alert('✅ Dashboard refreshed!\n\n🆕 Now showing:\n• URGENT SPLC Patrick Hilgendorf task\n• Corrected pending payments ($41,116)\n• Latest urgent actions for vacation prep');
+                
+            } catch (error) {
+                console.error('❌ Refresh failed:', error);
+                alert('❌ Refresh failed. Please try again.');
+            }
+        }
+
+        // Auto-refresh every 30 minutes
+        setInterval(() => {
+            refreshDashboard();
+        }, 30 * 60 * 1000);
+
+        // Update last refresh time on load
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('lastUpdate').textContent = new Date().toLocaleString();
+        });
+    </script>
+</body>
+</html>

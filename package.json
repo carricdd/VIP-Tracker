@@ -1,0 +1,44 @@
+{
+  "name": "vip-tracker",
+  "version": "1.0.0",
+  "description": "Production-ready business intelligence system with Microsoft 365 integration",
+  "main": "index.js",
+  "scripts": {
+    "start": "node scripts/scheduled-analysis.js",
+    "scheduler": "node scripts/scheduled-analysis.js",
+    "analysis:full": "node scripts/enhanced-contextual-email-analysis.js",
+    "analysis:dynamic": "node scripts/dynamic-vip-analysis.js",
+    "health-check": "node scripts/health-check.js",
+    "test:mcp-ms365": "node scripts/test-mcp-ms365.js",
+    "test:email-intelligence": "node scripts/test-email-intelligence.js",
+    "test:mcp-supabase": "node scripts/test-mcp-supabase.js",
+    "test:zep-cloud": "node scripts/test-zep-cloud.js",
+    "test:zep-integration": "node scripts/zep-integration.js",
+    "test:widget-integration": "node scripts/test-widget-integration.js",
+    "test:sub-agents": "node scripts/dynamic-vip-analysis.js",
+    "test:supabase-client": "node scripts/test-supabase-client.js",
+    "test:all-integrations": "node scripts/test-all-integrations.js",
+    "test:direct-apis": "node scripts/test-all-integrations.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.7",
+    "axios": "^1.6.7",
+    "cheerio": "^1.0.0-rc.12",
+    "csv-parser": "^3.2.0",
+    "dotenv": "^16.4.5",
+    "moment": "^2.30.1",
+    "node-schedule": "^2.1.1",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.3"
+  },
+  "keywords": [
+    "business-intelligence",
+    "email-analysis",
+    "microsoft-365",
+    "vip-tracking"
+  ],
+  "author": "VIP Tracker System",
+  "license": "MIT"
+}

@@ -1,0 +1,57 @@
+{
+  "vip_contacts": {
+    "fernando.reiser@lifescan.com": {
+      "name": "Fernando Reiser",
+      "company": "LifeScan",
+      "score": 9,
+      "tier": "VIP",
+      "type": "client",
+      "relationship_strength": "strong",
+      "response_time": "immediate",
+      "priority": "urgent"
+    },
+    "nathan.sportsman@praetorian.com": {
+      "name": "Nathan Sportsman",
+      "company": "Praetorian",
+      "score": 8.5,
+      "tier": "VIP",
+      "type": "client",
+      "relationship_strength": "strong",
+      "response_time": "fast",
+      "priority": "high"
+    },
+    "steve.struthers@techstaffglobal.com": {
+      "name": "Steve Struthers",
+      "company": "TechStaff Global",
+      "score": 7.5,
+      "tier": "Partner",
+      "type": "partner",
+      "relationship_strength": "strong",
+      "response_time": "normal",
+      "priority": "high",
+      "notes": "Important partner - recent health recovery, returning to work"
+    },
+    "neal@macneal-lcb.com": {
+      "name": "Neal Ysart", 
+      "company": "MacNeal-LCB & Partners Inc / Coalition Cyber",
+      "score": 3.0,
+      "tier": "Low Priority",
+      "type": "partner",
+      "relationship_strength": "developing",
+      "response_time": "normal",
+      "priority": "low",
+      "notes": "Coalition Cyber trusted partners program - low importance (3/10)"
+    },
+    "paul@ecrimeint.com": {
+      "name": "Paul Wright",
+      "company": "eCrime Intelligence / Coalition Cyber", 
+      "score": 3.0,
+      "tier": "Low Priority",
+      "type": "partner",
+      "relationship_strength": "developing",
+      "response_time": "normal",
+      "priority": "low",
+      "notes": "Coalition Cyber alliance member - low importance (3/10)"
+    }
+  }
+}

@@ -1,28 +1,30 @@
 # VIP Tracker - Claude Code System State
 
-*Last Updated: January 2025*
+*Last Updated: January 2025 - API Branch (Complete Business Intelligence Platform)*
 
 ## 🎯 Current System Status
 
-The VIP Tracker is a **production-ready business intelligence system** with real Microsoft 365 integration, contextual email analysis, automated scheduling, and macOS desktop widget support.
+The VIP Tracker is a **complete business intelligence platform** with HubSpot CRM integration, financial reconciliation, multi-contract tracking, automated reporting, and comprehensive project intelligence. This API branch represents a significant evolution from email-focused analysis to full business operations management.
 
-### ✅ Implemented Features
+### ✅ Implemented Features (API Branch)
 
-#### Core Intelligence Engine
-- ✅ **Real M365 Integration**: Live email fetching via `mcp__ms365__list_mail_messages`
-- ✅ **Contextual Email Analysis**: Thread-aware conversation tracking with resolution pattern detection
-- ✅ **VIP Contact Scoring**: Advanced prioritization with relationship strength assessment
-- ✅ **Scheduled Analysis**: Automated 30-minute business cycles, 10-minute email monitoring
-- ✅ **Database Persistence**: Complete analysis history stored in Supabase
-- ✅ **macOS Desktop Widget**: Real-time display with live updates every 10 minutes
+#### Core Business Intelligence Platform
+- ✅ **HubSpot CRM Integration**: Complete deal pipeline analysis with revenue forecasting
+- ✅ **Financial Reconciliation**: Bank statement parsing with payment-to-deal matching
+- ✅ **Multi-Contract Tracking**: Complex client relationships (e.g., LifeScan's multiple work orders)
+- ✅ **Project Intelligence**: Cross-platform analysis (emails, calendar, deals, payments)
+- ✅ **Automated Business Reporting**: Scheduled intelligence reports with strategic insights
+- ✅ **Relationship Graph Database**: Complete contact/company relationship mapping
+- ✅ **Revenue Forecasting**: Quarterly projections with pending payment tracking
 
-#### Specialized Analysis Capabilities
-- ✅ **Nathan Sportsman Pattern Recognition**: "All good man" = resolved conversation (no urgency)
-- ✅ **Communication Style Learning**: Contact-specific patterns (brief vs detailed responses)
-- ✅ **Thread Status Tracking**: Active/resolved/likely_resolved conversation states
-- ✅ **HTML Content Extraction**: Clean text extraction from email bodies
-- ✅ **Response Time Analysis**: Communication velocity tracking
-- ✅ **Urgency Assessment**: Content-based priority scoring with learned patterns
+#### Financial Intelligence Capabilities
+- ✅ **Bank Statement Integration**: Automatic CSV parsing from Chase statements
+- ✅ **Payment Reconciliation**: Match bank payments to HubSpot deals and contacts
+- ✅ **Multi-Contract Analysis**: Handle complex clients with multiple simultaneous contracts
+- ✅ **Deal Pipeline Tracking**: Real-time HubSpot deal status with payment validation
+- ✅ **Revenue Recognition**: Track milestone payments (50% deposits, final payments)
+- ✅ **Client Profitability**: Comprehensive payment history across all work orders
+- ✅ **Strategic Insights**: Identify high-value relationships and pending opportunities
 
 #### Data Integration & Storage
 - ✅ **Supabase Database**: Full schema with analysis_results table
@@ -57,75 +59,146 @@ The VIP Tracker is a **production-ready business intelligence system** with real
 - **Widget Performance**: Native SwiftUI with optimized data fetching
 - **Contextual Accuracy**: Content-based analysis with learned communication patterns
 
+## 📊 Standard Intelligence Report Format
+
+### 2-Week Business Intelligence Template
+```
+📊 **VIP Tracker - 2-Week Email Analysis** (Date Range)
+
+### 🎯 **Executive Summary**
+**Total Emails Analyzed**: [count]  
+**Critical Business Items**: [count]  
+**Unread Priority**: [count]  
+**Action Required**: [count]  
+
+### 🔴 **HIGH PRIORITY - Immediate Action Required**
+[List critical items with context and actions]
+
+### 💼 **VIP Contact Analysis**
+#### **High-Value Relationships** 
+[Active VIP communications and status]
+
+### 🔒 **Security Status Summary**
+#### **Active Security Events**
+[Consolidated security alert summary - no individual alerts unless actionable]
+
+### 📈 **Business Development Opportunities**
+#### **Partnership Updates**
+[Strategic partnership progress and wins]
+
+### 🚨 **System Chaos Indicators**
+#### **Critical System Risks**
+[Operational risks and system issues]
+
+#### **Operational Efficiency**
+- **Email Volume**: [count] emails in [days] = [avg/day]
+- **Response Rate**: [assessment]
+- **Priority Management**: [status]
+```
+
+### Contact Priority Rules
+- **Zoho Communications**: Always 'fuck zoho' priority - money-grab company
+- **Steve Struthers**: Important partner - TechStaff Global (Score: 7.5)
+- **Coalition Cyber Alliance**: Low priority (3/10) - Neal Ysart, Paul Wright
+- **Nathan Sportsman**: VIP client with resolution pattern recognition (Score: 8.5)
+- **Fernando Reiser**: Tier 1 VIP - LifeScan (Score: 9.0)
+
 ## 🚀 Architecture Overview
 
-### Current Data Flow
+### Current Data Flow (API Branch)
 ```
-M365 Emails → Contextual Analysis → VIP Scoring → Supabase Storage → macOS Widget
-     ↓              ↓                  ↓              ↓              ↓
-Real-time     Thread Tracking    Priority Score   Analysis DB    Live Display
-  Fetch       Resolution Det.    Calculation      Persistence    Updates
+Bank Statements + HubSpot Deals + M365 Emails → Business Intelligence Engine
+       ↓                    ↓              ↓              ↓
+   CSV Parser         Deal Analysis   Email Context   Project Intel
+       ↓                    ↓              ↓              ↓
+   Payment Matching → Revenue Forecasting → Supabase Storage → Reports
+       ↓                    ↓              ↓              ↓
+   Multi-Contract   →   Pipeline Health  →  Relationship  →  Automated
+   Reconciliation       Strategic Insights     Graph        Intelligence
 ```
 
-### Active Scheduling Cycles
-- **30-minute Business Analysis**: Comprehensive VIP updates and relationship assessment
-- **10-minute Email Monitoring**: Real-time email processing with contextual insights  
-- **Daily Full Analysis**: Complete business intelligence with relationship mapping
-- **Widget Updates**: Continuous 10-minute refresh with live data synchronization
+### Active Business Intelligence Cycles
+- **Daily Business Intelligence**: Automated revenue forecasting and deal pipeline analysis
+- **Weekly Strategic Reports**: Comprehensive business health with recommended actions
+- **Monthly Financial Reconciliation**: Complete payment-to-deal matching and client profitability
+- **Real-Time Project Tracking**: Cross-platform analysis of emails, calendar, and payments
 
-### Database Schema (Production)
+### Database Schema (API Branch)
 ```sql
--- Core analysis results storage
-analysis_results (
-  id, created_at, total_contacts, high_priority_count, 
-  urgent_tasks_count, status, top_priorities, 
-  emails_analyzed, resolved_conversations, urgent_emails, action_required
+-- Business intelligence state
+app_state (
+  id, state_key, category, parsed_value, metadata, 
+  created_at, updated_at, version
 )
 
--- VIP contact configuration
-vip_contacts (
-  email, name, company, score, tier, type, 
-  relationship_strength, response_time, priority, tags
+-- Relationship graph
+contacts (
+  id, email, name, company, title, tier, priority,
+  relationship_strength, total_deal_value, last_interaction
+)
+companies (
+  id, name, domain, industry, employees, relationship_type
+)
+deals (
+  id, contact_id, company_id, amount, stage, close_date,
+  deal_name, deal_type, hubspot_id
 )
 
--- Contextual insights tracking
-conversation_analysis (
-  conversation_id, thread_status, resolution_indicators,
-  urgency_indicators, communication_patterns
+-- Financial reconciliation
+bank_transactions (
+  id, date, amount, description, company_extracted,
+  payment_type, transaction_id, source_file
+)
+payment_matches (
+  id, transaction_id, deal_id, contact_id, match_confidence
+)
+
+-- Multi-contract tracking
+client_contracts (
+  id, client_email, contract_id, contract_type, amount,
+  status, description, work_order_number
 )
 ```
 
 ## 🛠️ Development Commands
 
-### Primary Operations
+### Primary Operations (API Branch)
 ```bash
-# Start scheduled analysis (primary mode)
-npm run scheduler
-node scripts/scheduled-analysis.js
+# Business Intelligence Dashboard
+node scripts/comprehensive-business-intelligence.js
 
-# Run full 90-day analysis
-npm run analysis:full
+# Financial Reconciliation (Bank Statements + HubSpot)
+node scripts/financial-reconciliation-demo.js
 
-# Test contextual email analysis
-node scripts/enhanced-contextual-email-analysis.js
+# Multi-Contract Analysis (Complex Clients)
+node scripts/lifescan-multi-contract-analysis.js
 
-# Monitor system health
-npm run health-check
+# Automated Business Reporting
+node scripts/automated-business-reporting.js
+
+# HubSpot Integration & Sync
+node scripts/hubspot-graph-integration.js
+
+# System Health Check
+node scripts/health-check.js
 ```
 
-### Testing & Validation
+### Testing & Validation (API Branch)
 ```bash
-# Test M365 connectivity
-npm run test:mcp-ms365
+# Test all integrations (HubSpot, M365, Supabase)
+node scripts/test-all-integrations.js
 
-# Test contextual analysis
-npm run test:email-intelligence  
+# Test HubSpot connectivity and deal fetching
+npm run test:hubspot
 
-# Test database integration
-npm run test:mcp-supabase
+# Test financial reconciliation
+node scripts/financial-validation-summary.js
 
-# Validate widget integration
-npm run test:widget-integration
+# Test multi-contract tracking
+node scripts/debug-lifescan-payments.js
+
+# Test relationship graph database
+node scripts/test-relationship-graph.js
 ```
 
 ### Widget Development
@@ -277,13 +350,27 @@ Desktop Display
 ## 🔧 Configuration Management
 
 ### Environment Variables
+**CRITICAL: All MCP server authentication MUST use system environment variables. Never hardcode credentials.**
+
 ```bash
-# Supabase Configuration
+# Microsoft 365 MCP Server
+MICROSOFT_CLIENT_ID=your_azure_app_client_id
+MICROSOFT_CLIENT_SECRET=your_azure_app_client_secret  
+MICROSOFT_TENANT_ID=your_azure_tenant_id
+
+# Supabase MCP Server
 SUPABASE_URL=your_supabase_project_url
 SUPABASE_ANON_KEY=your_supabase_anon_key
 
-# MCP Server Access (managed by Claude Code)
-# M365, Supabase, Zep Cloud, Context7 servers
+# Zep Cloud MCP Server
+ZEP_API_KEY=your_zep_cloud_api_key
+ZEP_PROJECT_ID=your_zep_project_id
+
+# Additional MCP Servers
+CONTEXT7_API_KEY=your_context7_api_key
+
+# MCP Server Access: All servers configured to use system environment variables
+# M365, Supabase, Zep Cloud servers read credentials from system environment
 ```
 
 ### VIP Contact Management
@@ -368,6 +455,29 @@ SUPABASE_ANON_KEY=your_supabase_anon_key
 - [ ] Plan system enhancements
 
 ---
+
+## 🔐 Authentication & Connection Requirements
+
+### M365 Authentication Flow - MANDATORY PROCESS
+**CRITICAL REQUIREMENT**: When M365 connection is not active, ALWAYS:
+1. Check connection status first
+2. If no active connection, prompt user for authentication
+3. M365 MCP server uses URL/code authentication flow:
+   - Provides authentication URL
+   - Provides authentication code  
+   - User visits URL and enters code
+   - Connection becomes active for session
+
+**NEVER ask for environment variables for M365 - it uses URL/code flow authentication**
+
+### Environment Variable Priority
+**ALWAYS check system environment variables FIRST before asking user:**
+- `SUPABASE_URL` and `SUPABASE_ANON_KEY` for database access
+- `ZEP_API_KEY` and `ZEP_PROJECT_ID` for knowledge base
+- `CLICKUP_API_TOKEN` for task management
+- `HUBSPOT_API_KEY` for CRM access
+
+**Only prompt user if environment variables are missing**
 
 ## 🚨 Important Notes
 
